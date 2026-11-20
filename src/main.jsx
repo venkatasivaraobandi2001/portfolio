@@ -13,8 +13,14 @@ const app = (
 )
 
 // Prerendered pages arrive with server HTML — hydrate instead of re-rendering.
+// If hydration throws, fall back to a clean client render so the page
+// still ends up interactive.
 if (rootEl.hasChildNodes()) {
-  hydrateRoot(rootEl, app)
+  try {
+    hydrateRoot(rootEl, app)
+  } catch {
+    createRoot(rootEl).render(app)
+  }
 } else {
   createRoot(rootEl).render(app)
 }
