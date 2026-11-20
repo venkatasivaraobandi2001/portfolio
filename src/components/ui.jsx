@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { T, mono } from "../theme";
 import { CONTACT } from "../data";
-import { useInView } from "../hooks";
+import { useInView, useSpotlight } from "../hooks";
 
 export function Reveal({ children, delay = 0 }) {
   const [ref, visible] = useInView();
@@ -138,9 +138,10 @@ export function ResumeDownloadBtn() {
 // ── Project card ───────────────────────────────────────────────────────────
 export function ProjectCard({ project }) {
   const [hov, setHov] = useState(false);
+  const [spotRef, onSpot] = useSpotlight();
   return (
-    <article className="project-card" style={{ background: T.card, border: `1px solid ${hov ? "rgba(32,197,171,0.22)" : T.border}`, borderRadius: 16, padding: "2rem", display: "grid", gridTemplateColumns: "1fr auto", gap: "1.5rem", transition: "all 0.25s", transform: hov ? "translateY(-3px)" : "translateY(0)", position: "relative", overflow: "hidden", boxShadow: hov ? "0 12px 40px rgba(0,0,0,0.35)" : "none" }}
-      onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}>
+    <article ref={spotRef} className="project-card spot-card" style={{ background: T.card, border: `1px solid ${hov ? "rgba(32,197,171,0.22)" : T.border}`, borderRadius: 16, padding: "2rem", display: "grid", gridTemplateColumns: "1fr auto", gap: "1.5rem", transition: "all 0.25s", transform: hov ? "translateY(-3px)" : "translateY(0)", position: "relative", overflow: "hidden", boxShadow: hov ? "0 12px 40px rgba(0,0,0,0.35)" : "none" }}
+      onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)} onMouseMove={onSpot}>
       <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 3, background: `linear-gradient(90deg, ${T.teal}, ${T.blue})`, opacity: hov ? 1 : 0, transition: "opacity 0.25s" }} />
       <div>
         <h3 style={{ fontFamily: "Georgia, serif", fontSize: "1.4rem", color: T.white, marginBottom: "0.5rem", fontWeight: 600 }}>{project.name}</h3>
@@ -161,9 +162,10 @@ export function ProjectCard({ project }) {
 // ── Skill card ─────────────────────────────────────────────────────────────
 export function SkillCard({ cat }) {
   const [hov, setHov] = useState(false);
+  const [spotRef, onSpot] = useSpotlight();
   return (
-    <div style={{ background: T.card, border: `1px solid ${hov ? "rgba(32,197,171,0.3)" : T.border}`, borderRadius: 12, padding: "1.75rem", transition: "border-color 0.2s, transform 0.2s", transform: hov ? "translateY(-3px)" : "translateY(0)" }}
-      onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}>
+    <div ref={spotRef} className="spot-card" style={{ background: T.card, border: `1px solid ${hov ? "rgba(32,197,171,0.3)" : T.border}`, borderRadius: 12, padding: "1.75rem", transition: "border-color 0.2s, transform 0.2s", transform: hov ? "translateY(-3px)" : "translateY(0)", position: "relative" }}
+      onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)} onMouseMove={onSpot}>
       <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", marginBottom: "1rem" }}>
         <div style={{ width: 3, height: 18, background: T.teal, borderRadius: 2 }} />
         <div style={{ fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: T.tealL }}>{cat.title}</div>
@@ -176,12 +178,13 @@ export function SkillCard({ cat }) {
 // ── Experience timeline card ───────────────────────────────────────────────
 export function ExperienceCard({ exp }) {
   const [hov, setHov] = useState(false);
+  const [spotRef, onSpot] = useSpotlight();
   const isCurrent = exp.period.includes("Present");
   return (
     <div style={{ position: "relative", paddingLeft: "2rem" }}>
       <div style={{ position: "absolute", left: 0, top: "2.6rem", width: 14, height: 14, borderRadius: "50%", background: isCurrent ? T.teal : "#1e3a4a", border: `2px solid ${isCurrent ? T.teal : "#334155"}`, boxShadow: isCurrent ? `0 0 12px rgba(32,197,171,0.5)` : "none", zIndex: 1 }} />
-      <article style={{ background: isCurrent ? "linear-gradient(135deg, rgba(32,197,171,0.07) 0%, #111F32 100%)" : T.card, border: `1px solid ${isCurrent ? "rgba(32,197,171,0.3)" : hov ? "rgba(32,197,171,0.15)" : T.border}`, borderRadius: 16, padding: "2rem 2.5rem", position: "relative", overflow: "hidden", marginBottom: "1.5rem", transition: "border-color 0.25s" }}
-        onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}>
+      <article ref={spotRef} className="spot-card" style={{ background: isCurrent ? "linear-gradient(135deg, rgba(32,197,171,0.07) 0%, #111F32 100%)" : T.card, border: `1px solid ${isCurrent ? "rgba(32,197,171,0.3)" : hov ? "rgba(32,197,171,0.15)" : T.border}`, borderRadius: 16, padding: "2rem 2.5rem", position: "relative", overflow: "hidden", marginBottom: "1.5rem", transition: "border-color 0.25s" }}
+        onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)} onMouseMove={onSpot}>
         {isCurrent && <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 3, background: `linear-gradient(90deg, ${T.teal}, ${T.blue})` }} />}
         <div className="exp-header" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "1.5rem", flexWrap: "wrap", gap: "1rem" }}>
           <div>

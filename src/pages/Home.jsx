@@ -3,6 +3,14 @@ import { CONTACT, skills, projects, experience, services } from "../data";
 import { Reveal, SectionLabel, Btn, Tag, ResumeDownloadBtn, ContactChip, ProjectCard, SkillCard, ExperienceCard, HashLink } from "../components/ui";
 import ServiceCards from "../components/ServiceCards";
 import EnquiryForm from "../components/EnquiryForm";
+import HeroAvatar from "../components/HeroAvatar";
+import { RotatingText, CountUp, Marquee, Magnetic, Spot } from "../components/effects";
+
+const MARQUEE_ITEMS = [
+  "Moodle 5.0", "IOMAD", "PHP", "MySQL", "Custom Plugins", "REST APIs",
+  "xAPI / SCORM", "Edma Theme", "Role Dashboards", "Cron Automation",
+  "PostgreSQL", "SSO / SAML", "Linux Servers", "WHMCS API", "React",
+];
 
 const section = { padding: "6rem 8vw", maxWidth: 1100, margin: "0 auto" };
 const h2 = { fontFamily: serif, fontSize: "clamp(2rem,4vw,3rem)", color: T.white, letterSpacing: "-0.02em", marginBottom: "0.75rem", fontWeight: 600 };
@@ -12,6 +20,7 @@ export default function Home() {
     <>
       {/* ── HERO ── */}
       <section style={{ minHeight: "88vh", display: "flex", alignItems: "center", padding: "5rem 8vw 4rem", position: "relative", overflow: "hidden" }}>
+        <div style={{ position: "absolute", inset: 0, backgroundImage: `linear-gradient(rgba(32,197,171,0.028) 1px, transparent 1px), linear-gradient(90deg, rgba(32,197,171,0.028) 1px, transparent 1px)`, backgroundSize: "58px 58px", pointerEvents: "none" }} aria-hidden="true" />
         <div style={{ position: "absolute", top: "-40%", right: "-20%", width: "70vw", height: "70vw", background: "radial-gradient(circle, rgba(32,197,171,0.06) 0%, transparent 65%)", pointerEvents: "none" }} />
         <div style={{ position: "absolute", bottom: "-30%", left: "-15%", width: "50vw", height: "50vw", background: "radial-gradient(circle, rgba(59,130,246,0.05) 0%, transparent 65%)", pointerEvents: "none" }} />
 
@@ -22,10 +31,11 @@ export default function Home() {
               Moodle Developer · Open for Freelance Projects
             </div>
             <h1 style={{ fontFamily: serif, fontSize: "clamp(2.6rem, 6vw, 4.6rem)", lineHeight: 1.08, letterSpacing: "-0.03em", color: T.white, margin: "0 0 1rem" }}>
-              Venkata Siva Rao <span style={{ color: T.teal, fontStyle: "italic" }}>Bandi</span>
+              Venkata Siva Rao{" "}
+              <span style={{ background: `linear-gradient(120deg, ${T.teal}, ${T.blue})`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", fontStyle: "italic" }}>Bandi</span>
             </h1>
-            <div style={{ fontFamily: mono, fontSize: "clamp(0.85rem, 1.4vw, 0.95rem)", color: T.tealL, letterSpacing: "0.06em", marginBottom: "1.25rem" }}>
-              Moodle Developer & LMS Solutions Specialist
+            <div style={{ fontFamily: mono, fontSize: "clamp(0.85rem, 1.4vw, 0.95rem)", color: T.tealL, letterSpacing: "0.06em", marginBottom: "1.25rem", minHeight: "1.4em" }}>
+              <RotatingText words={["Moodle Developer", "Iomad Specialist", "Plugin Developer", "LMS Integrator"]} />
             </div>
             <p style={{ fontSize: "clamp(1rem, 2vw, 1.15rem)", color: T.muted, maxWidth: 560, lineHeight: 1.75, marginBottom: "0.6rem", fontWeight: 600 }}>
               Building Smarter Learning Experiences with Moodle & Iomad.
@@ -34,27 +44,35 @@ export default function Home() {
               I help businesses, educational institutions and eLearning companies build, customize and maintain powerful Learning Management Systems.
             </p>
             <div className="hero-buttons" style={{ display: "flex", gap: "1rem", flexWrap: "wrap", marginBottom: "2rem" }}>
-              <Btn to="/contact/" primary>Hire Me</Btn>
+              <Magnetic><Btn to="/contact/" primary>Hire Me</Btn></Magnetic>
               <HashLink id="projects" style={{ display: "inline-flex", alignItems: "center", padding: "0.85rem 2rem", borderRadius: 10, fontSize: "0.9rem", fontWeight: 600, textDecoration: "none", color: T.text, border: `1.5px solid ${T.border}` }}>View My Projects ↓</HashLink>
             </div>
-            <div className="hero-links" style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "center" }}>
+            <div className="hero-links" style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "center", marginBottom: "2.5rem" }}>
               <ContactChip href={CONTACT.linkedin} label="LinkedIn ↗" external />
               <ContactChip href={CONTACT.github} label="GitHub ↗" external />
               <ContactChip href={`mailto:${CONTACT.email}`} label="Email" />
               <ResumeDownloadBtn />
             </div>
+            <div style={{ display: "flex", gap: "2rem", flexWrap: "wrap", animation: "fadeUp 0.6s 0.4s ease both" }}>
+              {[["3", "+", "Years"], ["8", "", "Projects"], ["5.0", "", "Moodle"], ["0", "", "Data Loss"]].map(([n, suf, l]) => (
+                <div key={l} style={{ textAlign: "center" }}>
+                  <div style={{ fontFamily: serif, fontSize: "1.75rem", fontWeight: 700, background: `linear-gradient(135deg, ${T.teal}, ${T.tealL})`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", lineHeight: 1 }}>
+                    <CountUp value={parseFloat(n)} suffix={suf} decimals={n.includes(".") ? 1 : 0} />
+                  </div>
+                  <div style={{ fontSize: "0.7rem", color: T.muted, marginTop: "0.25rem", textTransform: "uppercase", letterSpacing: "0.08em" }}>{l}</div>
+                </div>
+              ))}
+            </div>
           </div>
 
           <div style={{ flex: "0 0 auto", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto" }}>
-            <div style={{ position: "relative" }}>
-              <div style={{ position: "absolute", inset: -3, borderRadius: "50%", background: `conic-gradient(from 0deg, ${T.teal}, ${T.blue}, ${T.teal})`, animation: "spin 6s linear infinite", zIndex: 0 }} />
-              <div style={{ position: "absolute", inset: 0, borderRadius: "50%", background: T.bg, zIndex: 1, margin: 3 }} />
-              <img src="/portfolio/profile.jpg" alt="Venkata Siva Rao Bandi — Freelance Moodle Developer" width="260" height="260"
-                style={{ width: "clamp(180px, 50vw, 260px)", height: "clamp(180px, 50vw, 260px)", borderRadius: "50%", objectFit: "cover", objectPosition: "center top", display: "block", position: "relative", zIndex: 2 }} />
-            </div>
+            <HeroAvatar />
           </div>
         </div>
       </section>
+
+      {/* ── TECH MARQUEE ── */}
+      <Marquee items={MARQUEE_ITEMS} />
 
       {/* ── ABOUT ── */}
       <section id="about" style={section} aria-labelledby="about-h">
@@ -72,9 +90,11 @@ export default function Home() {
               <Btn to="/contact/" primary>Work With Me</Btn>
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1, background: T.border, border: `1px solid ${T.border}`, borderRadius: 12, overflow: "hidden" }}>
-              {[["3+", "Years Experience"], ["8", "Projects Delivered"], ["5.0", "Moodle Expert"], ["0", "Data Loss on Upgrades"]].map(([num, label]) => (
+              {[["3", "+", "Years Experience"], ["8", "", "Projects Delivered"], ["5.0", "", "Moodle Expert"], ["0", "", "Data Loss on Upgrades"]].map(([num, suf, label]) => (
                 <div key={label} style={{ background: T.card, padding: "2rem 1.5rem", textAlign: "center" }}>
-                  <div style={{ fontFamily: serif, fontSize: "2.5rem", color: T.teal, lineHeight: 1 }}>{num}</div>
+                  <div style={{ fontFamily: serif, fontSize: "2.5rem", color: T.teal, lineHeight: 1 }}>
+                    <CountUp value={parseFloat(num)} suffix={suf} decimals={num.includes(".") ? 1 : 0} />
+                  </div>
                   <div style={{ fontSize: "0.75rem", color: T.muted, marginTop: "0.4rem", textTransform: "uppercase", letterSpacing: "0.06em" }}>{label}</div>
                 </div>
               ))}
@@ -145,11 +165,11 @@ export default function Home() {
               ["03", "Iterative Delivery", "Development in small reviewable increments with regular progress updates."],
               ["04", "Deploy & Support", "Production deployment, handover notes, and post-delivery support for fixes and tweaks."],
             ].map(([n, title, desc]) => (
-              <div key={n} style={{ background: T.card, border: `1px solid ${T.border}`, borderRadius: 14, padding: "1.6rem" }}>
+              <Spot key={n} style={{ background: T.card, border: `1px solid ${T.border}`, borderRadius: 14, padding: "1.6rem", overflow: "hidden" }}>
                 <div style={{ fontFamily: mono, color: T.teal, fontSize: "0.8rem", marginBottom: "0.7rem" }}>{n}</div>
                 <h3 style={{ color: T.text, fontSize: "0.95rem", fontWeight: 700, margin: "0 0 0.5rem" }}>{title}</h3>
                 <p style={{ color: T.muted, fontSize: "0.84rem", lineHeight: 1.65, margin: 0 }}>{desc}</p>
-              </div>
+              </Spot>
             ))}
           </div>
         </Reveal>

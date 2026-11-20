@@ -13,6 +13,19 @@ export function useInView(threshold = 0.12) {
   return [ref, visible];
 }
 
+// Tracks cursor position as --sx/--sy CSS vars for the .spot-card glow.
+export function useSpotlight() {
+  const ref = useRef(null);
+  const onMove = (e) => {
+    const el = ref.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--sx", `${e.clientX - r.left}px`);
+    el.style.setProperty("--sy", `${e.clientY - r.top}px`);
+  };
+  return [ref, onMove];
+}
+
 export function useActiveSection() {
   const [active, setActive] = useState("");
   useEffect(() => {

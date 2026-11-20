@@ -5,6 +5,7 @@ import { CONTACT } from "../data";
 import { ROUTES, canonical } from "../seo";
 import { useActiveSection } from "../hooks";
 import { NavLink, HashLink } from "./ui";
+import { ScrollProgress, BackToTop } from "./effects";
 
 const NAV_SECTIONS = [
   ["about", "About"],
@@ -55,6 +56,16 @@ export function GlobalStyle() {
       @keyframes fadeUp { from { opacity:0; transform:translateY(24px) } to { opacity:1; transform:translateY(0) } }
       @keyframes pulse  { 0%,100% { opacity:1 } 50% { opacity:0.3 } }
       @keyframes spin   { to { transform: rotate(360deg) } }
+      @keyframes marquee { to { transform: translateX(-50%) } }
+      @keyframes caret  { 0%,100% { opacity:1 } 50% { opacity:0 } }
+      @keyframes floatY { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-9px) } }
+      .marquee:hover .marquee-track { animation-play-state: paused; }
+      .spot-card::before {
+        content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+        background: radial-gradient(420px circle at var(--sx, 50%) var(--sy, 50%), rgba(32,197,171,0.08), transparent 45%);
+        opacity: 0; transition: opacity 0.3s;
+      }
+      .spot-card:hover::before { opacity: 1; }
       .mobile-menu-btn { display: none; background: transparent; border: none; color: ${T.teal}; font-size: 2rem; cursor: pointer; padding: 0; line-height: 1; }
       a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
         outline: 2px solid ${T.teal}; outline-offset: 2px;
@@ -82,8 +93,15 @@ export function GlobalStyle() {
 // ── Navigation ─────────────────────────────────────────────────────────────
 function Nav() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const active = useActiveSection();
   const { pathname } = useLocation();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const hireBtn = (
     <Link to="/contact/"
@@ -114,7 +132,8 @@ function Nav() {
         </div>
       )}
 
-      <nav aria-label="Main navigation" style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "1.1rem 5vw", background: "rgba(11,20,36,0.88)", backdropFilter: "blur(12px)", borderBottom: `1px solid ${T.border}` }}>
+      <nav aria-label="Main navigation" style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "1.1rem 5vw", background: scrolled ? "rgba(11,20,36,0.95)" : "rgba(11,20,36,0.8)", backdropFilter: "blur(14px)", borderBottom: `1px solid ${scrolled ? "rgba(32,197,171,0.18)" : T.border}`, boxShadow: scrolled ? "0 8px 30px rgba(0,0,0,0.35)" : "none", transition: "background 0.3s, border-color 0.3s, box-shadow 0.3s" }}>
+        <ScrollProgress />
         <Link to="/" style={{ fontFamily: serif, fontSize: "1.3rem", color: T.teal, letterSpacing: "-0.02em", fontStyle: "italic", fontWeight: "bold", textDecoration: "none" }}>VSR.</Link>
         <ul className="desktop-nav" style={{ display: "flex", gap: "0.5rem", listStyle: "none", margin: 0, padding: 0, alignItems: "center" }}>
           {NAV_SECTIONS.map(([id, l]) => <NavLink key={id} id={id} active={pathname === "/" && active === id}>{l}</NavLink>)}
@@ -176,6 +195,7 @@ export default function Layout({ children }) {
       <Nav />
       <main style={{ paddingTop: "3.4rem" }}>{children}</main>
       <Footer />
+      <BackToTop />
     </div>
   );
 }
