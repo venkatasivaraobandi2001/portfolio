@@ -1,5 +1,6 @@
+import { Link } from "react-router-dom";
 import { T, serif, mono } from "../theme";
-import { CONTACT, skills, projects, experience, services } from "../data";
+import { CONTACT, skills, projects, experience, services, plugins } from "../data";
 import { Reveal, SectionLabel, Btn, Tag, ResumeDownloadBtn, ContactChip, ProjectCard, SkillCard, ExperienceCard, HashLink } from "../components/ui";
 import ServiceCards from "../components/ServiceCards";
 import EnquiryForm from "../components/EnquiryForm";
@@ -126,6 +127,34 @@ export default function Home() {
             <Reveal key={p.name} delay={i * 0.05}><ProjectCard project={p} /></Reveal>
           ))}
         </div>
+      </section>
+
+      {/* ── CUSTOM PLUGINS ── */}
+      <section style={{ ...section, paddingTop: 0 }} aria-labelledby="plugins-h">
+        <SectionLabel>Plugins I've built</SectionLabel>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: "1rem", marginBottom: "1.75rem" }}>
+          <div>
+            <h2 id="plugins-h" style={{ ...h2, marginBottom: "0.4rem" }}>Custom Moodle plugins</h2>
+            <p style={{ color: T.muted, fontSize: "0.9rem", margin: 0 }}>
+              {plugins.local.length + plugins.blocks.length + plugins.mods.length + plugins.themes.length} components built for real client instances
+            </p>
+          </div>
+          <Link to="/plugins/" style={{ color: T.tealL, fontSize: "0.85rem", fontWeight: 700, textDecoration: "none", whiteSpace: "nowrap" }}>View all plugins →</Link>
+        </div>
+        <Reveal>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem", marginBottom: "1.5rem" }}>
+            {[[plugins.local.length, "Local plugins"], [plugins.blocks.length, "Blocks"], [plugins.mods.length, "Activity modules"], [plugins.themes.length, "Themes"]].map(([n, l]) => (
+              <span key={l} style={{ background: "rgba(32,197,171,0.07)", border: "1px solid rgba(32,197,171,0.2)", borderRadius: 100, padding: "0.35rem 1rem", fontSize: "0.8rem", color: T.tealL, fontWeight: 600 }}>
+                {n} {l}
+              </span>
+            ))}
+          </div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+            {["local_bulk_enrol_student", "local_trainerdashboard", "local_custom_api", "local_report_timespent", "local_department_cron", "local_proct_enhance", "local_chatbot", "local_scom_custom"].map((c) => (
+              <code key={c} style={{ fontFamily: mono, fontSize: "0.76rem", color: T.muted, background: "rgba(255,255,255,0.04)", border: `1px solid ${T.border}`, borderRadius: 6, padding: "0.3rem 0.7rem" }}>{c}</code>
+            ))}
+          </div>
+        </Reveal>
       </section>
 
       {/* ── EXPERIENCE ── */}

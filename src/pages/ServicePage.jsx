@@ -112,6 +112,8 @@ export default function ServicePage() {
       <p style={{ color: T.muted, fontSize: "0.9rem", marginBottom: "2.5rem" }}>
         Related project work:{" "}
         <Link to="/projects/" style={{ color: T.tealL }}>{page.related.join(", ")} →</Link>
+        {"  ·  "}
+        <Link to="/plugins/" style={{ color: T.tealL }}>See the plugins I've built →</Link>
       </p>
 
       <div style={{ background: `linear-gradient(135deg, rgba(32,197,171,0.07) 0%, ${T.card} 55%)`, border: "1px solid rgba(32,197,171,0.2)", borderRadius: 16, padding: "2.25rem", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "1.5rem", flexWrap: "wrap", marginBottom: "3rem" }}>

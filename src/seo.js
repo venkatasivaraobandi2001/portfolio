@@ -17,6 +17,13 @@ export const ROUTES = {
       "Real Moodle and Iomad project work — custom plugins, REST API integrations, multi-tenant deployments, SCORM/xAPI reporting and version upgrades.",
     schema: "collection",
   },
+  "/plugins": {
+    path: "/plugins",
+    title: "Custom Moodle Plugins Built | Venkata Siva Rao Bandi",
+    description:
+      "Custom Moodle plugins developed for real clients — dashboards, bulk enrolment, cron automation, Iomad reporting, SCORM/xAPI tracking, blocks and activity modules.",
+    schema: "collection",
+  },
   "/contact": {
     path: "/contact",
     title: "Hire a Moodle Developer | Contact Venkata Siva Rao Bandi",

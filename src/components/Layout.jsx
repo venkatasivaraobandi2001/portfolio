@@ -161,6 +161,7 @@ function Footer() {
       <div style={{ marginBottom: "0.9rem" }}>© 2026 Venkata Siva Rao Bandi · Freelance Moodle Developer & LMS Specialist · Hyderabad, India</div>
       <nav aria-label="Footer" style={{ display: "flex", gap: "1.25rem", justifyContent: "center", flexWrap: "wrap", marginBottom: "0.9rem" }}>
         <Link to="/projects/" style={{ color: T.muted, textDecoration: "none", fontSize: "0.78rem" }}>Projects</Link>
+        <Link to="/plugins/" style={{ color: T.muted, textDecoration: "none", fontSize: "0.78rem" }}>Plugins</Link>
         <Link to="/contact/" style={{ color: T.muted, textDecoration: "none", fontSize: "0.78rem" }}>Contact</Link>
         <Link to="/services/moodle-development/" style={{ color: T.muted, textDecoration: "none", fontSize: "0.78rem" }}>Moodle Development</Link>
         <Link to="/services/moodle-plugin-development/" style={{ color: T.muted, textDecoration: "none", fontSize: "0.78rem" }}>Plugin Development</Link>
