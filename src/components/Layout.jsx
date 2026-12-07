@@ -68,6 +68,7 @@ export function GlobalStyle() {
       }
       .spot-card:hover::before { opacity: 1; }
       .mobile-menu-btn { display: none; background: transparent; border: none; color: ${T.teal}; font-size: 2rem; cursor: pointer; padding: 0; line-height: 1; }
+      .project-toggle { display: none; }
       a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
         outline: 2px solid ${T.teal}; outline-offset: 2px;
       }
@@ -83,8 +84,11 @@ export function GlobalStyle() {
         .hero-badge { margin-left: auto !important; margin-right: auto !important; }
         .hero-links { justify-content: center !important; }
         .about-grid { grid-template-columns: 1fr !important; gap: 2.5rem !important; }
-        .project-card { grid-template-columns: 1fr !important; gap: 1rem !important; }
+        .project-card { grid-template-columns: 1fr !important; gap: 1rem !important; padding: 1.25rem !important; }
         .project-stack { flex-direction: row !important; flex-wrap: wrap !important; min-width: auto !important; }
+        .project-toggle { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid ${T.border}; background: rgba(32,197,171,0.06); color: ${T.teal}; cursor: pointer; flex-shrink: 0; }
+        .project-body { display: none; }
+        .project-body.open { display: block; }
         .exp-header { flex-direction: column !important; align-items: flex-start !important; }
       }
     `}</style>

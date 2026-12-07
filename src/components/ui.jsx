@@ -138,17 +138,29 @@ export function ResumeDownloadBtn() {
 // ── Project card ───────────────────────────────────────────────────────────
 export function ProjectCard({ project }) {
   const [hov, setHov] = useState(false);
+  const [open, setOpen] = useState(false);
   const [spotRef, onSpot] = useSpotlight();
   return (
     <article ref={spotRef} className="project-card spot-card" style={{ background: T.card, border: `1px solid ${hov ? "rgba(32,197,171,0.22)" : T.border}`, borderRadius: 16, padding: "2rem", display: "grid", gridTemplateColumns: "1fr auto", gap: "1.5rem", transition: "all 0.25s", transform: hov ? "translateY(-3px)" : "translateY(0)", position: "relative", overflow: "hidden", boxShadow: hov ? "0 12px 40px rgba(0,0,0,0.35)" : "none" }}
       onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)} onMouseMove={onSpot}>
       <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 3, background: `linear-gradient(90deg, ${T.teal}, ${T.blue})`, opacity: hov ? 1 : 0, transition: "opacity 0.25s" }} />
       <div>
-        <h3 style={{ fontFamily: "Georgia, serif", fontSize: "1.4rem", color: T.white, marginBottom: "0.5rem", fontWeight: 600 }}>{project.name}</h3>
-        <div style={{ fontFamily: mono, fontSize: "0.74rem", color: T.tealL, marginBottom: "1rem", background: "rgba(32,197,171,0.07)", border: "1px solid rgba(32,197,171,0.18)", borderRadius: 6, display: "inline-block", padding: "0.2rem 0.6rem" }}>{project.period}</div>
-        <ul style={{ paddingLeft: "1.2rem", color: T.muted, fontSize: "0.92rem", lineHeight: 1.75, margin: 0 }}>
-          {project.points.map((p, i) => <li key={i} style={{ marginBottom: "0.35rem" }}>{p}</li>)}
-        </ul>
+        <div className="project-head" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "0.75rem" }}>
+          <div>
+            <h3 style={{ fontFamily: "Georgia, serif", fontSize: "1.4rem", color: T.white, marginBottom: "0.5rem", fontWeight: 600 }}>{project.name}</h3>
+            <div style={{ fontFamily: mono, fontSize: "0.74rem", color: T.tealL, marginBottom: "1rem", background: "rgba(32,197,171,0.07)", border: "1px solid rgba(32,197,171,0.18)", borderRadius: 6, display: "inline-block", padding: "0.2rem 0.6rem" }}>{project.period}</div>
+          </div>
+          <button type="button" className="project-toggle" aria-expanded={open} aria-label={`Toggle details for ${project.name}`} onClick={() => setOpen((o) => !o)}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ transform: open ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 0.25s" }}>
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+        </div>
+        <div className={open ? "project-body open" : "project-body"}>
+          <ul style={{ paddingLeft: "1.2rem", color: T.muted, fontSize: "0.92rem", lineHeight: 1.75, margin: 0 }}>
+            {project.points.map((p, i) => <li key={i} style={{ marginBottom: "0.35rem" }}>{p}</li>)}
+          </ul>
+        </div>
       </div>
       <div className="project-stack" style={{ display: "flex", flexDirection: "column", gap: "0.4rem", minWidth: 130 }}>
         {project.stack.map((s) => (
