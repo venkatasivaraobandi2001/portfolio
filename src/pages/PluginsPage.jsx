@@ -25,7 +25,6 @@ function PluginRow({ p }) {
       </div>
       <div style={{ color: T.text, fontSize: "0.9rem", fontWeight: 600, marginBottom: "0.25rem" }}>{p.t}</div>
       <div style={{ color: T.muted, fontSize: "0.82rem", lineHeight: 1.6 }}>{p.d}</div>
-      {p.ctx && <div style={{ color: T.muted, fontSize: "0.72rem", fontFamily: mono, marginTop: "0.45rem" }}>{p.ctx}</div>}
     </div>
   );
 }

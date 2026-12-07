@@ -33,11 +33,11 @@ export default function HeroAvatar() {
       style={{ perspective: 900, position: "relative" }}>
       <div style={{ transform: `rotateY(${t.x}deg) rotateX(${t.y}deg)`, transformStyle: "preserve-3d", transition: t.x || t.y ? "transform 0.08s ease-out" : "transform 0.5s ease", position: "relative" }}>
         {/* Glow */}
-        <div style={{ position: "absolute", inset: -36, background: `radial-gradient(circle, ${T.tealGlow} 0%, transparent 65%)`, zIndex: 0 }} aria-hidden="true" />
+        <div style={{ position: "absolute", inset: -46, background: `radial-gradient(circle, ${T.tealGlow} 0%, transparent 65%)`, zIndex: 0 }} aria-hidden="true" />
         {/* Gradient frame */}
         <div style={{ position: "relative", zIndex: 1, padding: 5, borderRadius: 26, background: `linear-gradient(135deg, ${T.teal}, ${T.blue} 55%, ${T.tealL})`, boxShadow: "0 26px 64px rgba(0,0,0,0.55)" }}>
-          <img src="/portfolio/avatar.jpg" alt="Venkata Siva Rao Bandi — Freelance Moodle Developer" width="300" height="300" loading="eager"
-            style={{ display: "block", width: "clamp(200px,42vw,290px)", height: "clamp(200px,42vw,290px)", objectFit: "cover", objectPosition: "center top", borderRadius: 21 }} />
+          <img src="/portfolio/avatar.jpg" alt="Venkata Siva Rao Bandi — Freelance Moodle Developer" width="400" height="400" loading="eager"
+            style={{ display: "block", width: "clamp(240px,52vw,400px)", height: "clamp(240px,52vw,400px)", objectFit: "cover", objectPosition: "center top", borderRadius: 21 }} />
         </div>
         {/* Floating chips */}
         {chips.map((c) => (

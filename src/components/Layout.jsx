@@ -6,6 +6,7 @@ import { ROUTES, canonical } from "../seo";
 import { useActiveSection } from "../hooks";
 import { NavLink, HashLink } from "./ui";
 import { ScrollProgress, BackToTop } from "./effects";
+import ChatWidget from "./ChatWidget";
 
 const NAV_SECTIONS = [
   ["about", "About"],
@@ -197,6 +198,7 @@ export default function Layout({ children }) {
       <main style={{ paddingTop: "3.4rem" }}>{children}</main>
       <Footer />
       <BackToTop />
+      <ChatWidget />
     </div>
   );
 }

@@ -81,7 +81,7 @@ export default function Home() {
         <Reveal>
           <div className="about-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "4rem", alignItems: "center" }}>
             <div>
-              <h2 id="about-h" style={{ ...h2, marginBottom: "1.5rem" }}>Building the future<br />of online learning</h2>
+              <h2 id="about-h" style={{ ...h2, marginBottom: "1.5rem" }}>Building the future<br />of digital learning</h2>
               <p style={{ color: T.muted, fontSize: "1.05rem", lineHeight: 1.8, marginBottom: "1.2rem" }}>
                 I'm a Moodle specialist based in <strong style={{ color: T.text }}>Hyderabad, India</strong>, currently working at <strong style={{ color: T.tealL }}>Moodle India</strong> — the official Moodle partner. I handle Moodle installation and configuration, customization, plugin development and maintenance, course management and enrolments, database queries and troubleshooting, cron jobs and email automation — plus Iomad LMS customization and PHP/MySQL development.
               </p>

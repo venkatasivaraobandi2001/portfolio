@@ -138,7 +138,7 @@ export function BackToTop() {
   }, []);
   return (
     <button aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: reduceMotion() ? "auto" : "smooth" })}
-      style={{ position: "fixed", bottom: "1.5rem", right: "1.5rem", zIndex: 90, width: 44, height: 44, borderRadius: "50%", background: T.card, border: `1px solid rgba(32,197,171,0.35)`, color: T.tealL, fontSize: "1.15rem", cursor: "pointer", boxShadow: "0 8px 24px rgba(0,0,0,0.4)", opacity: show ? 1 : 0, transform: show ? "translateY(0)" : "translateY(12px)", pointerEvents: show ? "auto" : "none", transition: "opacity 0.3s, transform 0.3s" }}>
+      style={{ position: "fixed", bottom: "5.5rem", right: "1.5rem", zIndex: 90, width: 44, height: 44, borderRadius: "50%", background: T.card, border: `1px solid rgba(32,197,171,0.35)`, color: T.tealL, fontSize: "1.15rem", cursor: "pointer", boxShadow: "0 8px 24px rgba(0,0,0,0.4)", opacity: show ? 1 : 0, transform: show ? "translateY(0)" : "translateY(12px)", pointerEvents: show ? "auto" : "none", transition: "opacity 0.3s, transform 0.3s" }}>
       ↑
     </button>
   );
